@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SQUAD Elite - Entrenamiento personalizado de running en Buenos Aires. Plan mensual adaptado a tu nivel con sesiones presenciales en Palermo.">
+    <title>SQUAD Elite - Entrenamiento Personalizado de Running en Buenos Aires</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --yellow: #FFFAE0;
+            --beige: #F2F0E3;
+            --pink: #FF719F;
+            --pink-dark: #E6668F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--black);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--black);
+            transition: all 0.3s;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section.white-bg {
+            background: var(--white);
+        }
+
+        section.beige-bg {
+            background: var(--beige);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 6rem;
+            background: var(--white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        .hero .subheadline {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            color: var(--black);
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .cta-button {
+            display: inline-block;
+            background: var(--pink);
+            color: var(--white);
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 113, 159, 0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--pink-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 113, 159, 0.4);
+        }
+
+        /* Typography */
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            line-height: 1.3;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Lo Que Somos */
+        .intro-section {
+            text-align: center;
+        }
+
+        .intro-section p {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            font-size: 1.25rem;
+            line-height: 1.8;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            text-align: center;
+        }
+
+        .problem-list {
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: left;
+        }
+
+        .problem-list ul {
+            list-style: none;
+        }
+
+        .problem-list li {
+            font-size: 1.25rem;
+            padding: 1rem 0;
+            border-bottom: 2px solid var(--black);
+            font-weight: 600;
+        }
+
+        .problem-list li:before {
+            content: "✗ ";
+            color: var(--pink);
+            font-weight: 900;
+            margin-right: 0.5rem;
+        }
+
+        .conclusion {
+            margin-top: 3rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+
+        /* Benefits Section */
+        .benefits-list {
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        .benefits-list ul {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            font-size: 1.25rem;
+            padding: 1rem 0;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .benefits-list li:before {
+            content: "✓ ";
+            color: var(--pink);
+            font-weight: 900;
+            margin-right: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .note {
+            text-align: center;
+            font-style: italic;
+            margin-top: 2rem;
+            font-size: 1.125rem;
+            color: var(--pink);
+            font-weight: 600;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            background: var(--pink);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing */
+        .pricing-container {
+            text-align: center;
+        }
+
+        .pricing-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.25rem;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .pricing-card:hover {
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured {
+            background: var(--yellow);
+            border: 3px solid var(--pink);
+            position: relative;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--pink);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .plan-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--pink);
+            margin: 1rem 0;
+        }
+
+        .plan-period {
+            font-size: 1.125rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-discount {
+            color: var(--pink);
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Bonus */
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .bonus-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--pink);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .bonus-item:before {
+            content: "🎁 ";
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Guarantee */
+        .guarantee-section {
+            background: var(--yellow);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+        }
+
+        .guarantee-section h2 {
+            margin-bottom: 2rem;
+        }
+
+        .guarantee-box {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem auto;
+            max-width: 800px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: 3px solid var(--pink);
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--pink);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.125rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--pink);
+        }
+
+        /* Final CTA */
+        .final-cta {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 2px 2px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--white);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subheadline {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            h3 {
+                font-size: 1.25rem;
+            }
+
+            p, .problem-list li, .benefits-list li {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .step {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Small mobile */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .plan-price {
+                font-size: 2rem;
+            }
+
+            .features-grid,
+            .bonus-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">SQUAD ELITE</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#que-es">Qué es</a></li>
+                <li><a href="#como-funciona">Cómo funciona</a></li>
+                <li><a href="#precios">Precios</a></li>
+                <li><a href="#testimonios">Testimonios</a></li>
+            </ul>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero white-bg">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Entrená con un plan hecho para vos y mejorá tus tiempos sin lesionarte.</h1>
+                <p class="subheadline">SQUAD Elite es nuestro programa de entrenamiento personalizado para quienes quieren crecer, superarse y disfrutar el proceso acompañado.</p>
+                <a href="#precios" class="cta-button">👉 Quiero mi planificación</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lo Que Somos -->
+    <section class="intro-section beige-bg fade-in" id="que-somos">
+        <div class="container">
+            <h2>Esto es SQUAD Elite.</h2>
+            <p>SQUAD Elite nace del amor que tenemos por el running y por la superación constante que el deporte trae consigo. Somos un espacio para gente de todos los niveles. Pero también sabemos que hay personas que encuentran algo más: el gusto por mejorar semana a semana, romper límites y sentirse fuertes. Para vos creamos este programa. Para darte las herramientas, el acompañamiento y la estructura que te permitan crecer, disfrutar y correr en tu mejor versión. El running nos dio todo lo que somos hoy. Queremos que vos también lo puedas vivir al máximo.</p>
+        </div>
+    </section>
+
+    <!-- El Problema -->
+    <section class="problem-section white-bg fade-in">
+        <div class="container">
+            <h2>Correr no es el problema. Entrenar bien, sí.</h2>
+            <h3>Sin estructura, pasan estas cosas:</h3>
+            <div class="problem-list">
+                <ul>
+                    <li>no progresás, aunque corras mucho</li>
+                    <li>te lesionás cuando subís volumen</li>
+                    <li>no sabés qué ritmos usar</li>
+                    <li>te falta constancia</li>
+                    <li>entrenar solo se vuelve pesado</li>
+                </ul>
+            </div>
+            <p class="conclusion">Con plan y acompañamiento → todo cambia.</p>
+        </div>
+    </section>
+
+    <!-- Qué es SQUAD Elite -->
+    <section class="beige-bg fade-in" id="que-es">
+        <div class="container">
+            <h2 style="text-align: center;">El plan que se adapta a vos. No al revés.</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Plan mensual hecho a medida</h3>
+                </div>
+                <div class="feature-card">
+                    <h3>Ritmos claros según tu nivel</h3>
+                </div>
+                <div class="feature-card">
+                    <h3>Ajustes semanales</h3>
+                </div>
+                <div class="feature-card">
+                    <h3>Seguimiento personal</h3>
+                </div>
+                <div class="feature-card">
+                    <h3>Estrategia de carrera</h3>
+                </div>
+                <div class="feature-card">
+                    <h3>Y un entrenamiento presencial por semana en Palermo</h3>
+                </div>
+            </div>
+            <p style="text-align: center; font-size: 1.25rem; font-weight: 600; margin-top: 2rem;">Todo pensado para que progreses sin quemarte, sin improvisar y disfrutando del camino.</p>
+        </div>
+    </section>
+
+    <!-- Sesión Presencial -->
+    <section class="white-bg fade-in">
+        <div class="container">
+            <h2 style="text-align: center;">Una vez por semana, entrenamos juntos.</h2>
+            <h3 style="text-align: center;">Intervalos, técnica, ritmo, comunidad. La sesión presencial te da:</h3>
+            <div class="benefits-list">
+                <ul>
+                    <li>Accountability real</li>
+                    <li>Motivación extra</li>
+                    <li>Correcciones en vivo</li>
+                    <li>Ritmo y calidad en tus entrenamientos</li>
+                    <li>Un equipo que te acompaña</li>
+                </ul>
+            </div>
+            <p class="note">Todo eso, incluido en la suscripción.</p>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona -->
+    <section class="beige-bg fade-in" id="como-funciona">
+        <div class="container">
+            <h2 style="text-align: center;">Cómo funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Aplicás</h3>
+                        <p>Completás el formulario con tus datos y objetivos.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Llamada</h3>
+                        <p>Coordinamos por Calendly para conocerte y definir el foco.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Plan</h3>
+                        <p>Armamos tu entrenamiento personalizado del mes.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Seguimiento</h3>
+                        <p>Ajustes semanales + sesión presencial en Palermo.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#precios" class="cta-button">👉 Empezar ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="white-bg fade-in" id="precios">
+        <div class="container">
+            <div class="pricing-container">
+                <h2>No tenés que elegir un "tipo de plan". Solo tenés que elegir mejorar.</h2>
+                <p class="pricing-intro">Nosotros armamos tu entrenamiento según tu nivel, tu semana y tu meta: 5k, 10k, 21k, 42k, trail, primera carrera o récord personal.</p>
+
+                <div class="pricing-cards">
+                    <div class="pricing-card">
+                        <div class="plan-title">Plan Mensual</div>
+                        <div class="plan-price">$38.500</div>
+                        <div class="plan-period">por mes</div>
+                        <p style="margin-bottom: 1.5rem;">Suscripción con MercadoPago, cancelás cuando quieras</p>
+                        <a href="#contacto" class="cta-button">Empezar ahora</a>
+                    </div>
+
+                    <div class="pricing-card">
+                        <div class="plan-title">Plan 3 Meses</div>
+                        <div class="plan-price">$99.000</div>
+                        <div class="plan-discount">≈15% OFF</div>
+                        <p style="margin-bottom: 1.5rem;">Pago único. Plan asegurado por todo el período.</p>
+                        <a href="#contacto" class="cta-button">Elegir 3 meses</a>
+                    </div>
+
+                    <div class="pricing-card featured">
+                        <div class="featured-badge">MEJOR VALOR</div>
+                        <div class="plan-title">Plan 6 Meses</div>
+                        <div class="plan-price">$179.000</div>
+                        <div class="plan-discount">≈22% OFF</div>
+                        <p style="margin-bottom: 1.5rem;">Pago único. Plan asegurado por todo el período.</p>
+                        <a href="#contacto" class="cta-button">Elegir 6 meses</a>
+                    </div>
+                </div>
+
+                <p style="margin-top: 2rem; font-size: 1.125rem;">Incluye todo: planificación + seguimiento + presencial + comunidad + bonos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonus -->
+    <section class="beige-bg fade-in">
+        <div class="container">
+            <h2 style="text-align: center;">BONUS INCLUIDOS</h2>
+            <div class="bonus-grid">
+                <div class="bonus-item">
+                    <strong>Guía de ritmos personalizada</strong>
+                </div>
+                <div class="bonus-item">
+                    <strong>Mini rutina de prevención de lesiones</strong>
+                </div>
+                <div class="bonus-item">
+                    <strong>Llamada 1:1 de bienvenida</strong>
+                </div>
+                <div class="bonus-item">
+                    <strong>Acceso al grupo privado SQUAD</strong>
+                </div>
+                <div class="bonus-item">
+                    <strong>Sesión presencial semanal en Palermo</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Garantía -->
+    <section class="white-bg fade-in">
+        <div class="container">
+            <div class="guarantee-section">
+                <h2>Nuestra Garantía</h2>
+                <div class="guarantee-box">
+                    Si en los primeros 7 días no te convence, te devolvemos el mes completo. Sin preguntas, sin vueltas.
+                </div>
+                <div class="guarantee-box">
+                    Y si después de 8 semanas no ves progreso, te damos 1 mes extra gratis.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="beige-bg fade-in" id="testimonios">
+        <div class="container">
+            <h2 style="text-align: center;">Lo que dicen nuestros runners</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Los intervalos presenciales me cambiaron. Nunca progresé tan rápido.</p>
+                    <p class="testimonial-author">– Nico</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">El plan me ordenó la semana y me devolvió las ganas de correr.</p>
+                    <p class="testimonial-author">– Mili</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Dejé de improvisar. Hoy sé qué hacer todos los días.</p>
+                    <p class="testimonial-author">– Sebas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cierre / Final CTA -->
+    <section class="white-bg fade-in" id="contacto">
+        <div class="container">
+            <div class="final-cta">
+                <h2>Si querés superarte, este es tu lugar.</h2>
+                <p>SQUAD Elite es para quienes quieren más: más claridad, más progreso, más disfrute y más comunidad. Sumate a entrenar acompañado, con propósito y con un plan que te empuja a ser tu mejor versión.</p>
+                <a href="https://wa.me/5491126954321?text=Hola!%20Quiero%20unirme%20a%20SQUAD%20Elite%20y%20recibir%20mi%20plan%20personalizado" class="cta-button" target="_blank">👉 Quiero unirme a SQUAD Elite</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--black); color: var(--white); padding: 3rem 0; text-align: center;">
+        <div class="container">
+            <p style="margin-bottom: 1rem; color: var(--white);">© 2025 SQUAD Elite - Entrenamiento Personalizado de Running en Buenos Aires</p>
+            <p style="font-size: 0.875rem; color: #999;">Palermo, Buenos Aires, Argentina</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5491126954321?text=Hola!%20Quiero%20más%20información%20sobre%20SQUAD%20Elite" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0C7.16 0 0 7.16 0 16C0 18.84 0.76 21.5 2.08 23.8L0 32L8.4 29.96C10.64 31.16 13.24 31.84 16 31.84C24.84 31.84 32 24.68 32 15.84C32 11.56 30.32 7.56 27.32 4.56C24.32 1.64 20.32 0 16 0ZM16 29.2C13.52 29.2 11.12 28.56 9 27.4L8.44 27.08L3.64 28.36L4.96 23.68L4.6 23.08C3.32 20.88 2.64 18.4 2.64 15.84C2.64 8.6 8.6 2.64 15.84 2.64C19.36 2.64 22.68 4 25.16 6.44C27.64 8.92 28.96 12.24 28.96 15.76C29.12 23.08 23.16 29.2 16 29.2ZM23.12 19.08C22.72 18.88 20.72 17.92 20.36 17.76C20 17.64 19.72 17.56 19.44 17.96C19.16 18.36 18.44 19.28 18.2 19.52C17.96 19.8 17.72 19.84 17.32 19.6C16.92 19.4 15.6 18.96 14.04 17.56C12.84 16.48 12 15.16 11.76 14.76C11.52 14.36 11.72 14.12 11.96 13.92C12.16 13.72 12.4 13.4 12.6 13.16C12.8 12.92 12.88 12.76 13 12.48C13.12 12.2 13.04 11.96 12.96 11.76C12.88 11.56 12 9.56 11.68 8.76C11.36 8 11.04 8.08 10.8 8.08H10.04C9.76 8.08 9.32 8.16 8.96 8.56C8.6 8.96 7.6 9.92 7.6 11.92C7.6 13.92 9.04 15.84 9.24 16.12C9.44 16.4 12 20.56 16 22.32C16.96 22.76 17.72 23 18.32 23.16C19.28 23.44 20.16 23.4 20.84 23.32C21.6 23.2 23.2 22.36 23.52 21.44C23.88 20.52 23.88 19.72 23.76 19.52C23.64 19.32 23.52 19.28 23.12 19.08Z" fill="white"/>
+        </svg>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Hide/Show Header on Scroll
+        let lastScroll = 0;
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll <= 0) {
+                header.classList.remove('hidden');
+                return;
+            }
+
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        // Fade in animation on scroll
+        const fadeInElements = document.querySelectorAll('.fade-in');
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeInElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
