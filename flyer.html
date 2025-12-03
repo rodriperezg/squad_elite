@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQUAD - La Fiesta Oficial Fin de Año</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-yellow: #EFFFAE;
+            --black: #000000;
+        }
+
+        body {
+            font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .flyer-container {
+            position: relative;
+            width: 1080px;
+            height: 1350px;
+            background: var(--neon-yellow);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Texture overlay for print look */
+        .flyer-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.015) 2px,
+                    rgba(0, 0, 0, 0.015) 4px
+                );
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .flyer-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 60px 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Border frame */
+        .border-frame {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 3px solid var(--black);
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0;
+        }
+
+        .header-text {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 76px;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            color: var(--black);
+            font-weight: 900;
+        }
+
+        .header-left {
+            text-align: left;
+            margin-left: -4px;
+        }
+
+        .header-right {
+            text-align: right;
+            margin-right: -4px;
+        }
+
+        /* Center section */
+        .center-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+        /* Main oval */
+        .main-oval {
+            width: 900px;
+            height: 480px;
+            border: 4px solid var(--black);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 80px;
+            margin-bottom: 70px;
+        }
+
+        .oval-text {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 110px;
+            line-height: 0.85;
+            text-align: center;
+            letter-spacing: -3px;
+            text-transform: uppercase;
+            color: var(--black);
+            font-weight: 900;
+        }
+
+        /* Event info */
+        .event-info {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .event-date {
+            font-family: 'Archivo', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--black);
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+
+        .event-location {
+            font-family: 'Archivo', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: var(--black);
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        /* DJ section */
+        .dj-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .dj-text {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 72px;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: var(--black);
+            letter-spacing: -2px;
+            font-weight: 900;
+        }
+
+        /* Globe symbol */
+        .globe-symbol {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .globe-symbol svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+        }
+
+        .footer-text {
+            font-family: 'Archivo', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--black);
+            text-align: center;
+            line-height: 1.35;
+            letter-spacing: -0.5px;
+        }
+
+        .footer-text.large {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1100px) {
+            .flyer-container {
+                width: 100%;
+                max-width: 1080px;
+                height: auto;
+                aspect-ratio: 1080 / 1350;
+            }
+
+            .flyer-content {
+                padding: 5%;
+            }
+
+            .header-text {
+                font-size: 6vw;
+            }
+
+            .oval-text {
+                font-size: 9vw;
+            }
+
+            .main-oval {
+                width: 85%;
+                height: auto;
+                aspect-ratio: 900 / 480;
+            }
+
+            .event-date,
+            .event-location {
+                font-size: 4vw;
+            }
+
+            .dj-text {
+                font-size: 6vw;
+            }
+
+            .footer-text {
+                font-size: 2.3vw;
+            }
+
+            .footer-text.large {
+                font-size: 2.6vw;
+            }
+
+            .globe-symbol {
+                width: 10vw;
+                height: 10vw;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .flyer-container {
+                box-shadow: none;
+                width: 1080px;
+                height: 1350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flyer-container">
+        <div class="border-frame"></div>
+
+        <div class="flyer-content">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-left header-text">
+                    SQUAD<br>END OF<br>YEAR
+                </div>
+                <div class="header-right header-text">
+                    SQUAD<br>ANNIVERSARY<br>NIGHT
+                </div>
+            </div>
+
+            <!-- Center Section -->
+            <div class="center-section">
+                <!-- Main Oval -->
+                <div class="main-oval">
+                    <div class="oval-text">
+                        LA FIESTA<br>OFICIAL<br>FIN DE AÑO
+                    </div>
+                </div>
+
+                <!-- Event Info -->
+                <div class="event-info">
+                    <div class="event-date">
+                        SÁBADO 20.12.2025 — 23:59 HS
+                    </div>
+                    <div class="event-location">
+                        PALERMO — LOCATION TBA
+                    </div>
+                </div>
+
+                <!-- DJ Section -->
+                <div class="dj-section">
+                    <div class="dj-text">
+                        DJ SETS<br>ALL NIGHT
+                    </div>
+                    <div class="globe-symbol">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="60" cy="60" rx="54" ry="54" stroke="black" stroke-width="3"/>
+                            <ellipse cx="60" cy="60" rx="54" ry="27" stroke="black" stroke-width="3"/>
+                            <line x1="60" y1="6" x2="60" y2="114" stroke="black" stroke-width="3"/>
+                            <line x1="6" y1="60" x2="114" y2="60" stroke="black" stroke-width="3"/>
+                            <ellipse cx="60" cy="60" rx="27" ry="54" stroke="black" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="dj-text" style="font-size: 64px; margin-top: 10px;">
+                        SQUAD<br>NIGHT CLUB
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-text large">
+                    NO RUNNING. SOLO CAOS CONTROLADO.
+                </div>
+                <div class="footer-text">
+                    FIND YOUR PACE, FIND YOUR PEOPLE.
+                </div>
+                <div class="footer-text">
+                    FIND YOUR NIGHT.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add keyboard shortcut to download
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 's' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                window.print();
+            }
+        });
+    </script>
+</body>
+</html>
